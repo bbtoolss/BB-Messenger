@@ -346,12 +346,12 @@ safe(function(){
  o.addEventListener('click',finish);addEventListener('keydown',finish,{once:true});addEventListener('wheel',finish,{once:true,passive:true})
  let frame=now=>{
   if(done)return;t0=t0||now;let t=(now-t0)/1000,W=innerWidth,H=innerHeight,d=Math.min(devicePixelRatio||1,3);if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
-  let S=.42,Y=H/2-40;g.setTransform(d,0,0,d,0,0);g.fillStyle=PAPER;g.fillRect(0,0,W,H)
-  let u=cl(t/1.15),p=out(u),px=-(1-p)*560,py=(1-p)**1.4*230-80*Math.sin(Math.PI*u)*(1-u),sc=.45+.55*ez(u),v=cl(t/1.6),ph=5*(1-(1-v)**1.55),am=1-ez(cl((t-1.2)/.4)),b=t>.92?1-Math.exp(-8*(t-.92)/.85)*Math.cos(9.5*(t-.92)/.85):0
+  let S=.19,Y=H/2-20;g.setTransform(d,0,0,d,0,0);g.fillStyle=PAPER;g.fillRect(0,0,W,H)
+  let u=cl(t/1.15),p=out(u),px=-(1-p)*(W/2+50),py=(1-p)**1.4*150-50*Math.sin(Math.PI*u)*(1-u),sc=.45+.55*ez(u),v=cl(t/1.6),ph=5*(1-(1-v)**1.55),am=1-ez(cl((t-1.2)/.4)),b=t>.92?1-Math.exp(-8*(t-.92)/.85)*Math.cos(9.5*(t-.92)/.85):0
   let place=()=>{g.translate(W/2+px,Y+py);g.rotate(-.22*(1-p));g.scale(S*sc,S*sc);g.translate(-256,-256+lift(ph)*am)}
   g.save();place();bird(ph,own);g.restore()
   if(b>0){g.save();g.translate(W/2,Y);g.scale(S*b,S*b);g.beginPath();g.roundRect(-242,-242,484,484,131);g.scale(1/(S*b),1/(S*b));g.translate(-W/2,-Y);g.fillStyle=acc;g.fill();g.clip();place();bird(ph,white);g.restore()}
-  let a=ez(cl((t-1.3)/.35));if(a>0){g.globalAlpha=a;g.fillStyle=INK;g.font='700 '+Math.min(38,W*.095)+'px Inter,"Segoe UI",sans-serif';g.textAlign='center';g.fillText('BB Messenger',W/2,Y+165+16*(1-a));g.globalAlpha=1}
+  let a=ez(cl((t-1.3)/.35));if(a>0){g.globalAlpha=a;g.fillStyle=INK;g.font='700 22px Inter,"Segoe UI",sans-serif';g.textAlign='center';g.fillText('BB Messenger',W/2,Y+82+8*(1-a));g.globalAlpha=1}
   t>2.15?finish():requestAnimationFrame(frame)}
  // the villa is prepared first, so the bird flies smoothly
  Promise.race([Promise.all([document.fonts.load('700 38px Inter'),villaReady]),new Promise(r=>setTimeout(r,1800))]).then(()=>{window.bbFly=1;setTimeout(finish,5000);requestAnimationFrame(frame)})
